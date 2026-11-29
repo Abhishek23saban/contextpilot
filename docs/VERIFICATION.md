@@ -10,10 +10,8 @@ Verified locally on 29 November 2026:
 
 Still pending:
 
-- Real Gemini streaming: verified with the saved server credential (see live checks below).
 - Browser registration, switching between accounts, and cross-tab regression flows remain pending. Login, streamed replies, Markdown tables, Retry, Stop, history display and sign-out were verified in the browser.
 - PostgreSQL concurrency and fresh Docker Compose run: Docker is unavailable in this environment.
-- GitHub Actions: workflow prepared; publication blocked by connector write permission (HTTP 403) and no local Git authentication.
 - Public deployment and final screenshots/learning notes.
 
 Non-blocking warnings: Vite reports a large initial JavaScript bundle (883 KB minified, approximately 274 KB gzip). Backend tests report an upstream Starlette/httpx TestClient deprecation. These do not constitute test failures.
@@ -26,3 +24,16 @@ No test-double response is claimed as a real model result. No live deployment is
 - Live HTTP API: start/delta/done events, persisted complete reply, retry without duplicate user message, disconnect saving cancelled partial reply, and cross-account 404 isolation all passed.
 - Real browser: signed in with a synthetic test account, sent a prompt, observed incremental text and a rendered Markdown table, retried, stopped a longer response and saw its Stopped status, inspected history, and signed out to a cleared login screen.
 - API keys were not printed, committed, or included in frontend configuration.
+
+## GitHub publication and CI
+
+Published to https://github.com/Abhishek23saban/contextpilot with Abhishek23saban as author and committer. Logical implementation commits are retained individually.
+
+[CI run 46246271307](https://github.com/Abhishek23saban/contextpilot/actions/runs/46246271307) passed for application commit b247405225e35258f288ca4b9fae3997268a87a0:
+
+- Backend tests passed on Ubuntu/Python 3.12.
+- PostgreSQL 17 migration upgrade and schema-drift check passed.
+- Frontend tests and production build passed on Node 24.
+- Docker image build passed.
+
+This verifies the image builds; a running Docker Compose stack and public deployment remain separate checks. This documentation-only update does not change tested application code.
