@@ -37,3 +37,10 @@ Published to https://github.com/Abhishek23saban/contextpilot with Abhishek23saba
 - Docker image build passed.
 
 This verifies the image builds; a running Docker Compose stack and public deployment remain separate checks. This documentation-only update does not change tested application code.
+
+## Tab-focus regression fix — 30 November 2026
+
+- Focus revalidation preserves the mounted workspace and unsent draft when the user is unchanged. Explicit cross-tab session changes and expired sessions still clear private state.
+- Local browser: typed an unsent draft, opened a second tab, returned to the original composer and confirmed the draft remained. Signing out in the second tab cleared the original workspace to the sign-in screen.
+- TypeScript build, Vite production build, four frontend tests and 29 backend tests passed. Backend tests must be run from server/ (running from the repository root without PYTHONPATH fails package discovery).
+- Render deployment and production regression verification for this fix are separate from these local results.
