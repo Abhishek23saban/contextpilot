@@ -4,6 +4,15 @@ A focused, full-stack conversational assistant built with **Python / FastAPI, Re
 
 The implementation is original and follows the ChatGPT clone assignment requirements. AI agents helped implement it; the architecture, tests, observed defects, and remaining limitations are documented so the work can be reviewed and explained.
 
+## Live demo and reviewer guide
+
+- **Live application:** https://contextpilot.onrender.com/
+- **Author:** [Abhishek23saban](https://github.com/Abhishek23saban)
+- Create a new account to explore the app; local development accounts are separate from the deployed database.
+- Try a prompt asking for a short explanation and a Markdown table, then reload and reopen the conversation to check persistence. Explore Stop/Retry, conversation search/export, and theme preferences.
+- Free Render hosting may take about a minute to wake after inactivity. The current free PostgreSQL database expires on **29 December 2026** unless upgraded or migrated; the repository and local setup remain available.
+- See [verification results and remaining checks](docs/VERIFICATION.md) and [architecture decisions](docs/ARCHITECTURE.md). Deployment availability does not imply every production interaction has been verified.
+
 ## Features
 
 - Account registration, login, logout, server-side sessions, and user-scoped data access.
