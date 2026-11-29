@@ -11,7 +11,12 @@ type SessionValue = {
 const SessionContext = createContext<SessionValue | null>(null);
 
 export function SessionProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUserState] = useState<User | null>(null);
+  const currentUser = useRef<User | null>(null);
+  const setUser = useCallback((value: User | null) => {
+    currentUser.current = value;
+    setUserState(value);
+  }, []);
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState('');
   const version = useRef(0);
@@ -22,7 +27,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     pending.current.forEach(controller => controller.abort());
     pending.current.clear();
     setUser(null);
-  }, []);
+  }, [setUser]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -41,25 +46,50 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const broadcast = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('contextpilot-session') : null;
     channel.current = broadcast;
-    const refresh = () => {
-      reset();
-      setLoading(true);
+    let refreshController: AbortController | null = null;
+    const refresh = (identityChanged: boolean) => {
+      // A focus check must not unmount the workspace or discard its draft.
+      // Explicit account changes still clear private data immediately.
+      if (identityChanged) {
+        reset();
+        setLoading(true);
+      } else if (pending.current.size > 0) {
+        return; // Do not race login, logout, settings, or another session check.
+      }
+      refreshController?.abort();
       const generation = version.current;
       const controller = new AbortController();
+      refreshController = controller;
       pending.current.add(controller);
       api<User>('/auth/me', { signal: controller.signal }).then(result => {
-        if (!controller.signal.aborted && generation === version.current) setUser(result);
+        if (controller.signal.aborted || generation !== version.current) return;
+        if (currentUser.current?.id !== result.id) reset();
+        setUser(result);
+        setLoading(false);
       }).catch(error => {
-        if (!controller.signal.aborted && !(error instanceof ApiError && error.status === 401)) setNotice('Please sign in again to verify your session.');
+        if (controller.signal.aborted || generation !== version.current) return;
+        if (error instanceof ApiError && error.status === 401) {
+          reset();
+          setLoading(false);
+          setNotice('Your session has expired. Please sign in again.');
+        } else {
+          setNotice('Could not verify your session. Check your connection and try again.');
+        }
       }).finally(() => {
         pending.current.delete(controller);
         if (!controller.signal.aborted && generation === version.current) setLoading(false);
       });
     };
-    if (broadcast) broadcast.onmessage = refresh;
-    window.addEventListener('focus', refresh);
-    return () => { broadcast?.close(); channel.current = null; window.removeEventListener('focus', refresh); };
-  }, [reset]);
+    const onFocus = () => refresh(false);
+    if (broadcast) broadcast.onmessage = () => refresh(true);
+    window.addEventListener('focus', onFocus);
+    return () => {
+      refreshController?.abort();
+      broadcast?.close();
+      channel.current = null;
+      window.removeEventListener('focus', onFocus);
+    };
+  }, [reset, setUser]);
 
   async function authenticate(mode: 'login' | 'register', fields: { email: string; password: string; display_name?: string }) {
     reset();
@@ -76,9 +106,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     // Unmount the workspace immediately, cancelling streams and removing user data.
     setLoading(true);
     reset();
-    try { await api('/auth/logout', { method: 'POST' }); setNotice(''); channel.current?.postMessage('changed'); }
+    const controller = new AbortController();
+    pending.current.add(controller);
+    try { await api('/auth/logout', { method: 'POST', signal: controller.signal }); setNotice(''); channel.current?.postMessage('changed'); }
     catch (error) { setNotice(`The server could not confirm sign-out: ${errorText(error)} Close this browser session if you are on a shared device.`); }
-    finally { setLoading(false); }
+    finally { pending.current.delete(controller); setLoading(false); }
   }
 
   async function saveSettings(settings: Settings) {
