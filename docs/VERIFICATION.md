@@ -62,3 +62,8 @@ This verifies the image builds; a running Docker Compose stack and public deploy
 - Started another real generation, pressed Stop after text arrived, and confirmed the reply was marked Stopped and the composer unlocked.
 - Added screenshots 06–08 for code highlighting, search/actions, and cancellation. These local checks do not close the pending production or multi-account browser checks.
 - This update changes documentation and images only; application code is unchanged from the previously verified notice commit.
+
+## Notice placement — 30 November 2026
+
+- Moved the demo notice below the submit button on both login and registration; confirmed both screens in the local browser and refreshed the sign-in screenshot.
+- TypeScript compile and Vite production build passed using the installed binaries directly. The pnpm wrapper attempted dependency reinstallation and stopped because no interactive terminal was available; no dependency changes were made.
