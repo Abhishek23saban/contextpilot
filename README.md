@@ -8,10 +8,37 @@ The implementation is original and follows the ChatGPT clone assignment requirem
 
 - **Live application:** https://contextpilot.onrender.com/
 - **Author:** [Abhishek23saban](https://github.com/Abhishek23saban)
-- Create a new account to explore the app; local development accounts are separate from the deployed database.
+- Create a new account with a unique test password; do not reuse a password from another service or enter personal/confidential chat content. Local development accounts are separate from the deployed database.
 - Try a prompt asking for a short explanation and a Markdown table, then reload and reopen the conversation to check persistence. Explore Stop/Retry, conversation search/export, and theme preferences.
 - Free Render hosting may take about a minute to wake after inactivity. The current free PostgreSQL database expires on **29 December 2026** unless upgraded or migrated; the repository and local setup remain available.
 - See [verification results and remaining checks](docs/VERIFICATION.md) and [architecture decisions](docs/ARCHITECTURE.md). Deployment availability does not imply every production interaction has been verified.
+
+## Screenshots
+
+Actual ContextPilot browser captures from 30 November 2026, using a synthetic account and the locally served production build. The chat reply came from Gemini and was reopened after reload; these images are not mockups or evidence of a production end-to-end test. Click an image to view it at full size.
+
+| Sign in with demo notice | Personal workspace |
+| --- | --- |
+| ![Sign-in screen with password and privacy notice](docs/screenshots/01-sign-in.jpg) | ![Workspace with conversation history and starter prompts](docs/screenshots/02-workspace.jpg) |
+
+| Real Gemini reply with a Markdown table | Dark appearance |
+| --- | --- |
+| ![Light-theme conversation with a real Gemini reply](docs/screenshots/03-chat.jpg) | ![The same conversation in dark mode](docs/screenshots/04-dark-mode.jpg) |
+
+<details>
+<summary>Account preferences: appearance and response style</summary>
+
+![Account preferences dialog](docs/screenshots/05-preferences.jpg)
+
+</details>
+
+## Development history
+
+- [Browse the individual commits](https://github.com/Abhishek23saban/contextpilot/commits/main/) to review the implementation in small steps, including authentication, streaming, privacy fixes, and documentation.
+- [View CI runs](https://github.com/Abhishek23saban/contextpilot/actions) for backend tests, PostgreSQL migration checks, frontend checks, and Docker builds. Check the result for the commit being reviewed rather than assuming every revision passed.
+- [Architecture and trade-offs](docs/ARCHITECTURE.md) explain the choices behind the code; [verification notes](docs/VERIFICATION.md) distinguish completed checks from remaining work.
+
+The application lives on `main`. A second branch is not required to display commit history. `server/` contains the Python API and `web/` the React UI; the built UI is served by FastAPI in one deployment, with PostgreSQL as a separate service.
 
 ## Features
 

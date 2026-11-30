@@ -12,11 +12,11 @@ Still pending:
 
 - Browser registration, switching between accounts, and cross-tab regression flows remain pending. Login, streamed replies, Markdown tables, Retry, Stop, history display and sign-out were verified in the browser.
 - PostgreSQL concurrency and fresh Docker Compose run: Docker is unavailable in this environment.
-- Public deployment and final screenshots/learning notes.
+- Production registration → real Gemini streaming → reload/history verification remains pending. Local screenshots are included below; the public sign-in page and earlier Render deployment success were observed.
 
 Non-blocking warnings: Vite reports a large initial JavaScript bundle (883 KB minified, approximately 274 KB gzip). Backend tests report an upstream Starlette/httpx TestClient deprecation. These do not constitute test failures.
 
-No test-double response is claimed as a real model result. No live deployment is claimed.
+No test-double response is claimed as a real model result. The public deployment is available at https://contextpilot.onrender.com/; local test results are not presented as production end-to-end results.
 
 ## Real Gemini verification
 
@@ -44,3 +44,12 @@ This verifies the image builds; a running Docker Compose stack and public deploy
 - Local browser: typed an unsent draft, opened a second tab, returned to the original composer and confirmed the draft remained. Signing out in the second tab cleared the original workspace to the sign-in screen.
 - TypeScript build, Vite production build, four frontend tests and 29 backend tests passed. Backend tests must be run from server/ (running from the repository root without PYTHONPATH fails package discovery).
 - Render deployment and production regression verification for this fix are separate from these local results.
+
+## Demo notice and screenshot review — 30 November 2026
+
+- Added a shared login/registration notice asking reviewers to use a unique test password and avoid confidential content.
+- TypeScript compile and Vite production build passed after this change.
+- Local browser: the notice rendered correctly; signed in using a synthetic test account, sent a new prompt to real Gemini, observed a completed Markdown table, reloaded and reopened the saved response. Switching from dark to light appearance persisted after reload.
+- Five original browser screenshots are in [screenshots/](screenshots/), showing sign-in, workspace, light chat, dark chat, and account preferences. These are local production-build captures, not screenshots of the reference project.
+- The README links directly to commit history and CI so reviewers can inspect development and check results themselves.
+- Full cross-account browser coverage and a production Gemini smoke test remain outstanding. Earlier local API isolation and cross-tab logout checks do not substitute for those flows.
