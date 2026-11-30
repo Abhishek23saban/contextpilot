@@ -32,6 +32,19 @@ Actual ContextPilot browser captures from 30 November 2026, using a synthetic ac
 
 </details>
 
+<details>
+<summary>More features: highlighted code, conversation search, and stopping a reply</summary>
+
+| Highlighted Python and bullet lists | Search and conversation actions |
+| --- | --- |
+| ![Real Gemini reply with highlighted Python code](docs/screenshots/06-code-response.jpg) | ![Conversation search with Rename and Delete actions](docs/screenshots/07-search-actions.jpg) |
+
+![A partial response explicitly marked Stopped](docs/screenshots/08-stopped-response.jpg)
+
+The stopped response is intentionally incomplete. Model output is illustrative and can contain mistakes.
+
+</details>
+
 ## Development history
 
 - [Browse the individual commits](https://github.com/Abhishek23saban/contextpilot/commits/main/) to review the implementation in small steps, including authentication, streaming, privacy fixes, and documentation.
@@ -137,7 +150,7 @@ pnpm build
 
 The CI workflow runs backend tests, a PostgreSQL migration check, frontend tests/build, and the Docker build. A workflow file does **not** mean CI has run: see [the verification record](docs/VERIFICATION.md) for actual outcomes and unverified items.
 
-Use [the review checklist](docs/REVIEW-CHECKLIST.md) for browser verification. Test switching from one account to another in the same tab, persistence after reload, streaming interruption, retry, and explicit failure when a provider is unavailable.
+Use [the submission smoke-test steps](docs/SUBMISSION-CHECKS.md) for a short manual run, and [the review checklist](docs/REVIEW-CHECKLIST.md) for deeper browser verification. Test switching from one account to another in the same tab, persistence after reload, streaming interruption, retry, and explicit failure when a provider is unavailable.
 
 ## Repository map
 
