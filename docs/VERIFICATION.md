@@ -48,8 +48,10 @@ This verifies the image builds; a running Docker Compose stack and public deploy
 ## Demo notice and screenshot review — 30 November 2026
 
 - Added a shared login/registration notice asking reviewers to use a unique test password and avoid confidential content.
-- TypeScript compile and Vite production build passed after this change.
+- TypeScript compile and Vite production build passed after this change; all 29 backend tests passed again. [CI run 46342688585](https://github.com/Abhishek23saban/contextpilot/actions/runs/46342688585) succeeded for notice commit `bdf831af90116c7f2db9680a7befe4c35e2cf0ec`.
 - Local browser: the notice rendered correctly; signed in using a synthetic test account, sent a new prompt to real Gemini, observed a completed Markdown table, reloaded and reopened the saved response. Switching from dark to light appearance persisted after reload.
 - Five original browser screenshots are in [screenshots/](screenshots/), showing sign-in, workspace, light chat, dark chat, and account preferences. These are local production-build captures, not screenshots of the reference project.
 - The README links directly to commit history and CI so reviewers can inspect development and check results themselves.
 - Full cross-account browser coverage and a production Gemini smoke test remain outstanding. Earlier local API isolation and cross-tab logout checks do not substitute for those flows.
+- Production browser: confirmed the new notice on both sign-in and registration after automatic deployment. GitHub rendered the screenshot gallery and development-history links. The repository description now matches implemented features and links to the live demo.
+
